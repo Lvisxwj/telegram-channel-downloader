@@ -28,9 +28,9 @@ const otpInput = async () => {
   const question = {
     type: "input",
     name: "otp",
-    message: "Please enter the 5-digit OTP:",
+    message: "Please enter the 6-digit OTP:",
     validate: (input) => {
-      const regex = /^\d{5}$/;
+      const regex = /^\d{6}$/;
       return regex.test(input) ? true : "Please enter a valid 5-digit numeric OTP.";
     },
   };
