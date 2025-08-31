@@ -26,6 +26,12 @@ const stringSession = new StringSession(sessionId || "");
 const initAuth = async (otpPreference = OTP_METHOD.APP) => {
   const client = new TelegramClient(stringSession, apiId, apiHash, {
     connectionRetries: 5,
+    proxy: {
+      ip: "127.0.0.1",
+      port: 7890,      // if ure using proxy, then edit config.json to add the same lines
+      // type: "http"
+      socksType: 5
+    }
   });
 
   try {
